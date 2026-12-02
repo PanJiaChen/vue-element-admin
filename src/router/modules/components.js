@@ -95,6 +95,12 @@ const componentsRouter = {
       component: () => import('@/views/components-demo/drag-kanban'),
       name: 'DragKanbanDemo',
       meta: { title: 'Drag Kanban' }
+    },
+    {
+      path: 'calendar',
+      component: () => import('@/views/components-demo/calendar'),
+      name: 'CalendarDemo',
+      meta: { title: 'Calendar' }
     }
   ]
 }
