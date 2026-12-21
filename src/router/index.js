@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import Router from 'vue-router'
+import { withChunkRetry } from './chunk-retry'
 
 Vue.use(Router)
 
@@ -38,7 +39,7 @@ import nestedRouter from './modules/nested'
  * a base page that does not have permission requirements
  * all roles can be accessed
  */
-export const constantRoutes = [
+export const constantRoutes = withChunkRetry([
   {
     path: '/redirect',
     component: Layout,
@@ -122,13 +123,13 @@ export const constantRoutes = [
       }
     ]
   }
-]
+])
 
 /**
  * asyncRoutes
  * the routes that need to be dynamically loaded based on user roles
  */
-export const asyncRoutes = [
+export const asyncRoutes = withChunkRetry([
   {
     path: '/permission',
     component: Layout,
@@ -385,7 +386,7 @@ export const asyncRoutes = [
 
   // 404 page must be placed at the end !!!
   { path: '*', redirect: '/404', hidden: true }
-]
+])
 
 const createRouter = () => new Router({
   // mode: 'history', // require service support

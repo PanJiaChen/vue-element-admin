@@ -1,4 +1,5 @@
 import router from './router'
+import { isChunkError } from './router/chunk-retry'
 import store from './store'
 import { Message } from 'element-ui'
 import NProgress from 'nprogress' // progress bar
@@ -65,6 +66,15 @@ router.beforeEach(async(to, from, next) => {
       next(`/login?redirect=${to.path}`)
       NProgress.done()
     }
+  }
+})
+
+router.onError(error => {
+  // Failed navigations do not run afterEach.
+  NProgress.done()
+  console.error(error)
+  if (isChunkError(error)) {
+    Message.error('Unable to load this page. Check your connection or refresh to get the latest version.')
   }
 })
 
