@@ -1,6 +1,6 @@
 import router from './router'
 import store from './store'
-import { Message } from 'element-ui'
+import { Message, MessageBox } from 'element-ui'
 import NProgress from 'nprogress' // progress bar
 import 'nprogress/nprogress.css' // progress bar style
 import { getToken } from '@/utils/auth' // get token from cookie
@@ -66,6 +66,33 @@ router.beforeEach(async(to, from, next) => {
       NProgress.done()
     }
   }
+})
+
+// Old tabs may request a chunk that no longer exists after a deployment.
+let showingChunkError = false
+router.onError(error => {
+  if (!error || !/^Loading (?:CSS )?chunk [^\s]+ failed(?:[.\s]|$)/.test(error.message)) {
+    // Installing an error handler replaces Vue Router's default error logging.
+    console.error(error)
+    return
+  }
+
+  NProgress.done()
+  if (showingChunkError) return
+  showingChunkError = true
+  const current = router.currentRoute
+  document.title = getPageTitle(current.meta && current.meta.title)
+
+  MessageBox.confirm(
+    'The page could not load. Check your connection or reload to get the latest version. Reloading discards unsaved changes.',
+    'Page unavailable',
+    { confirmButtonText: 'Reload', cancelButtonText: 'Stay here', type: 'warning' }
+  ).then(() => {
+    showingChunkError = false
+    if (router.currentRoute === current) window.location.reload()
+  }, () => {
+    showingChunkError = false
+  })
 })
 
 router.afterEach(() => {
