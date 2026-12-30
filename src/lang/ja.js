@@ -65,6 +65,7 @@ export default {
     profile: 'プロフィール'
   },
   navbar: {
+    language: '言語を切り替える',
     dashboard: 'トップ',
     github: 'GitHub',
     logOut: 'ログアウト',

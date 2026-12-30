@@ -273,6 +273,22 @@ $light_gray:#eee;
     padding: 160px 35px 0;
     margin: 0 auto;
     overflow: hidden;
+
+    .el-button--primary:not(.is-disabled) {
+      background-color: #0969c2;
+      border-color: #0969c2;
+
+      &:hover,
+      &:focus {
+        background-color: #07539b;
+        border-color: #07539b;
+      }
+
+      &:focus {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+    }
   }
 
   .tips {

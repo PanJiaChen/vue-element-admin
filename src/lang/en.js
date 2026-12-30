@@ -65,6 +65,7 @@ export default {
     profile: 'Profile'
   },
   navbar: {
+    language: 'Switch language',
     dashboard: 'Dashboard',
     github: 'Github',
     logOut: 'Log Out',
