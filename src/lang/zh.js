@@ -65,6 +65,7 @@ export default {
     profile: '个人中心'
   },
   navbar: {
+    language: '切换语言',
     dashboard: '首页',
     github: '项目地址',
     logOut: '退出登录',

@@ -6,6 +6,14 @@
 
 <script>
 export default {
-  name: 'App'
+  name: 'App',
+  watch: {
+    '$i18n.locale': {
+      immediate: true,
+      handler(locale) {
+        document.documentElement.lang = locale
+      }
+    }
+  }
 }
 </script>
